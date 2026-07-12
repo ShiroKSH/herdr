@@ -164,10 +164,12 @@ impl App {
                 }
                 self.state.outer_terminal_focus = Some(true);
                 self.state.mark_active_tab_seen();
+                self.send_active_pane_focus_event(crate::ghostty::FocusEvent::Gained);
                 true
             }
             crate::raw_input::RawInputEvent::OuterFocusLost => {
                 self.state.outer_terminal_focus = Some(false);
+                self.send_active_pane_focus_event(crate::ghostty::FocusEvent::Lost);
                 false
             }
             crate::raw_input::RawInputEvent::HostDefaultColor { kind, color } => {

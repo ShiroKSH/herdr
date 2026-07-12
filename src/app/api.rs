@@ -807,6 +807,21 @@ impl App {
         runtime.try_send_focus_event(event);
     }
 
+    pub(crate) fn send_active_pane_focus_event(&self, event: crate::ghostty::FocusEvent) {
+        let Some(ws_idx) = self.state.active else {
+            return;
+        };
+        let Some(pane_id) = self
+            .state
+            .workspaces
+            .get(ws_idx)
+            .and_then(crate::workspace::Workspace::focused_pane_id)
+        else {
+            return;
+        };
+        self.send_pane_focus_event(ws_idx, pane_id, event);
+    }
+
     pub(crate) fn handle_api_request(&mut self, request: crate::api::schema::Request) -> String {
         self.drain_all_internal_events();
         self.handle_api_request_after_internal_events_drained(request)
